@@ -8,6 +8,7 @@ import com.example.glowing_valley.mapper.ProductMapper;
 import com.example.glowing_valley.repository.ProductRepository;
 import com.example.glowing_valley.service.CloudinaryService;
 import com.example.glowing_valley.service.ProductService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -16,15 +17,10 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
+@RequiredArgsConstructor
 public class ProductServiceImpl implements ProductService {
     private final ProductRepository repository;
     private final CloudinaryService cloudinaryService;
-
-    public ProductServiceImpl(ProductRepository repository,
-                              CloudinaryService cloudinaryService) {
-        this.repository = repository;
-        this.cloudinaryService = cloudinaryService;
-    }
 
     // GET BY ID
     @Override

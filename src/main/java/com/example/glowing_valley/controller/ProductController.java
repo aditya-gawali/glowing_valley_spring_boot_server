@@ -6,6 +6,7 @@ import com.example.glowing_valley.dto.request.ProductUpdateRequest;
 import com.example.glowing_valley.dto.response.ProductResponse;
 import com.example.glowing_valley.repository.ProductRepository;
 import com.example.glowing_valley.service.ProductService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -15,14 +16,12 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/products")
+@RequiredArgsConstructor
 public class ProductController {
     @Autowired
     private ProductRepository productRepository;
     private final ProductService productService;
 
-    public ProductController(ProductService productService) {
-        this.productService = productService;
-    }
     // CREATE
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<ProductResponse> addProduct(
